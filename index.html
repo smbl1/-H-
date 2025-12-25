@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H 프로젝트: 흥엔 물류 허브 전략 기획</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Indigo (Trust/Strategy), Slate (Background), Emerald (Growth/Go-Signal) -->
+    <!-- Application Structure Plan: 
+         1. Dashboard Header: High-level Vision & KPIs.
+         2. Market Opportunity (The 'Why'): Quantifying the North-South imbalance.
+         3. The Ungdong DNA (The 'How'): Mapping Busan experience to Vietnam execution.
+         4. Execution Roadmap: Phased approach (Phase 1 Food -> Phase 2 Pharma).
+         5. Go/No-Go Simulation: Interactive checklist based on critical success factors.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .chart-container { position: relative; height: 300px; width: 100%; max-width: 600px; margin: 0 auto; }
+        .tab-active { border-bottom: 2px solid #4f46e5; color: #4f46e5; font-weight: 700; }
+        .tab-inactive { color: #64748b; }
+        .card-hover:hover { transform: translateY(-2px); transition: all 0.3s ease; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .timeline-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background-color: #e2e8f0; z-index: 0; }
+        .timeline-dot { z-index: 10; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation / Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center text-white font-bold mr-3">H</div>
+                    <span class="font-bold text-xl text-slate-900">베트남 흥엔 H 프로젝트 전략기획</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="tab-active px-3 py-2 text-sm font-medium">대시보드</button>
+                    <button onclick="switchTab('market')" id="nav-market" class="tab-inactive px-3 py-2 text-sm font-medium">시장 분석</button>
+                    <button onclick="switchTab('dna')" id="nav-dna" class="tab-inactive px-3 py-2 text-sm font-medium">웅동 DNA 이식</button>
+                    <button onclick="switchTab('roadmap')" id="nav-roadmap" class="tab-inactive px-3 py-2 text-sm font-medium">실행 로드맵</button>
+                    <button onclick="switchTab('checklist')" id="nav-checklist" class="tab-inactive px-3 py-2 text-sm font-medium">Go/No-Go 체크</button>
+                </nav>
+            </div>
+        </div>
+        <!-- Mobile Nav Placeholder -->
+        <div class="md:hidden flex justify-around bg-slate-100 py-2 text-xs">
+            <button onclick="switchTab('dashboard')">대시보드</button>
+            <button onclick="switchTab('market')">시장성</button>
+            <button onclick="switchTab('roadmap')">로드맵</button>
+            <button onclick="switchTab('checklist')">체크리스트</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- SECTION 1: DASHBOARD (Executive Summary) -->
+        <div id="view-dashboard" class="block animate-fade-in">
+            <div class="mb-8 text-center">
+                <h1 class="text-3xl font-bold text-slate-900 mb-2">부산신항 웅동의 성공 방정식을 베트남 흥엔에 이식하다</h1>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                    단순 보관 창고가 아닌, <strong>고부가가치 물류 허브(Value-Added Logistics Hub)</strong> 구축.<br>
+                    "맨땅에 헤딩"이 아닌, 철저한 PM 경험 기반의 <strong>구조적 승리 시나리오</strong>입니다.
+                </p>
+            </div>
+
+            <!-- Context Block -->
+            <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-8 rounded-r">
+                <p class="text-sm text-indigo-800">
+                    <strong>Strategy Context:</strong> 본 대시보드는 웅동배후단지 개발 경험(PM)을 활용하여, 베트남 북부의 콜드체인 공급 부족과 하노이 진입 규제라는 기회 요인을 결합한 H 프로젝트의 핵심 지표를 보여줍니다.
+                </p>
+            </div>
+
+            <!-- Key Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 card-hover">
+                    <div class="text-sm font-medium text-slate-500 mb-1">시장 기회 (베트남 북부)</div>
+                    <div class="text-3xl font-bold text-indigo-600">공급 부족 70%</div>
+                    <p class="text-xs text-slate-400 mt-2">북부 콜드체인 인프라 절대 부족 (대부분 남부 집중)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 card-hover">
+                    <div class="text-sm font-medium text-slate-500 mb-1">예상 성장률 (CAGR)</div>
+                    <div class="text-3xl font-bold text-emerald-600">14.1%</div>
+                    <p class="text-xs text-slate-400 mt-2">2024-2029 베트남 콜드체인 시장 연평균 성장</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 card-hover">
+                    <div class="text-sm font-medium text-slate-500 mb-1">타겟 마진율 (Phase 2)</div>
+                    <div class="text-3xl font-bold text-amber-600">18% 이상</div>
+                    <p class="text-xs text-slate-400 mt-2">의약/바이오(GDP 인증) 전환 시 고마진 확보</p>
+                </div>
+            </div>
+
+            <!-- High Level Strategy Chart -->
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-100">
+                <h3 class="text-lg font-bold mb-4 text-slate-800">성공 시나리오: 단계적 가치 상승</h3>
+                <p class="text-sm text-slate-500 mb-4">단순 임대에서 시작하여 운영 수익, 최종적으로 4PL/플랫폼 사업으로 확장하는 모델입니다.</p>
+                <div class="chart-container">
+                    <canvas id="growthStrategyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: MARKET ANALYSIS -->
+        <div id="view-market" class="hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-900">시장성 검증: 왜 지금 북부인가?</h2>
+                <p class="mt-2 text-slate-600">
+                    베트남 물류 시장은 '남고북저'의 불균형 상태입니다. H 프로젝트의 핵심 기회는 이러한 구조적 공백과 
+                    하노이 도심 화물차 진입 규제(2025년 강화)에 따른 물류 거점의 외곽(흥엔) 이동 필연성에 있습니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart: Capacity Imbalance -->
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="font-bold text-lg mb-4 text-indigo-900">베트남 냉동창고 용량 불균형</h3>
+                    <div class="chart-container">
+                        <canvas id="capacityChart"></canvas>
+                    </div>
+                    <div class="mt-4 bg-red-50 p-3 rounded text-sm text-red-800">
+                        <strong>Insight:</strong> 북부는 하이테크/식품 제조가 급증함에도 불구하고 전체 용량의 13% 수준에 불과함. 즉, <strong>"지으면 팔리는(Seller's Market)"</strong> 구조.
+                    </div>
+                </div>
+
+                <!-- Chart: Market Growth -->
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="font-bold text-lg mb-4 text-indigo-900">시장 규모 성장 전망 (2024-2029)</h3>
+                    <div class="chart-container">
+                        <canvas id="marketGrowthChart"></canvas>
+                    </div>
+                    <div class="mt-4 bg-emerald-50 p-3 rounded text-sm text-emerald-800">
+                        <strong>Insight:</strong> 소득 증가로 인한 신선식품 수요와 의약품 콜드체인(백신 등) 수요가 연평균 12~14% 성장 중.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategic Location Logic -->
+            <div class="mt-8 bg-white p-6 rounded-xl shadow-sm">
+                <h3 class="font-bold text-lg mb-4">📍 흥엔(Hung Yen) 입지의 필연성</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 border border-slate-200 rounded-lg">
+                        <div class="text-2xl mb-2">🚛</div>
+                        <h4 class="font-bold">규제 회피</h4>
+                        <p class="text-sm text-slate-600 mt-2">하노이 시내 화물차 진입 제한 강화 → 외곽 거점 필수</p>
+                    </div>
+                    <div class="p-4 border border-slate-200 rounded-lg">
+                        <div class="text-2xl mb-2">⚓</div>
+                        <h4 class="font-bold">연결성</h4>
+                        <p class="text-sm text-slate-600 mt-2">하이퐁 항만 ↔ 하노이 소비지 중간 지점 (5번 고속도로)</p>
+                    </div>
+                    <div class="p-4 border border-slate-200 rounded-lg">
+                        <div class="text-2xl mb-2">🏭</div>
+                        <h4 class="font-bold">산업 배후</h4>
+                        <p class="text-sm text-slate-600 mt-2">주변 산업단지(삼성, LG 협력사)의 원자재/식자재 수요</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: UNGDONG DNA -->
+        <div id="view-dna" class="hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-900">웅동 DNA 이식: 경험을 전략으로</h2>
+                <p class="mt-2 text-slate-600">
+                    부산신항 웅동배후단지에서 경험한 <strong>PM(Project Management) 노하우</strong>를 베트남 현지에 맞게 커스터마이징합니다.
+                    단순 보관업을 넘어선 '고부가가치 물류'가 핵심 차별화 포인트입니다.
+                </p>
+            </div>
+
+            <!-- Comparison Cards -->
+            <div class="space-y-6">
+                <!-- Card 1: Value Add -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-slate-100 md:w-1/3 p-6 border-r border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-700">🇰🇷 부산 웅동 경험</h3>
+                        <div class="mt-4 space-y-2">
+                            <p class="text-sm font-medium text-slate-600">🚩 모델: 넥센글로벌 등 타이어/부품</p>
+                            <p class="text-sm text-slate-500">단순 보관이 아닌 <strong>라벨링, 재포장, 조립</strong> 후 수출.</p>
+                            <div class="text-xs bg-slate-200 inline-block px-2 py-1 rounded">FTZ(자유무역지역) 이점 활용</div>
+                        </div>
+                    </div>
+                    <div class="p-2 flex items-center justify-center bg-white">
+                        <span class="text-2xl text-indigo-500 font-bold">➔ 이식 ➔</span>
+                    </div>
+                    <div class="bg-indigo-50 md:w-2/3 p-6">
+                        <h3 class="text-lg font-bold text-indigo-900">🇻🇳 베트남 H 프로젝트 적용</h3>
+                        <div class="mt-4 space-y-2">
+                            <p class="text-sm font-medium text-indigo-800">🚩 모델: 신선식품(Cold) & 의약(Bio)</p>
+                            <p class="text-sm text-slate-700">수입 육류/과일의 <strong>소분, 가공, 패키징</strong> 및 의약품 <strong>GDP 라벨링</strong>.</p>
+                            <ul class="list-disc list-inside text-sm text-slate-600 mt-2">
+                                <li>보관료 대비 1.5~2배의 부가 수익 창출</li>
+                                <li>하노이 유통망(WinMart 등) 납품 전 전처리 기지화</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Regulatory & PM -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-slate-100 md:w-1/3 p-6 border-r border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-700">🇰🇷 부산 웅동 경험</h3>
+                        <div class="mt-4 space-y-2">
+                            <p class="text-sm font-medium text-slate-600">🚩 PM: 연약지반 & 인허가</p>
+                            <p class="text-sm text-slate-500">항만 배후단지 연약지반 처리 및 복잡한 행정 절차 PM 수행.</p>
+                        </div>
+                    </div>
+                    <div class="p-2 flex items-center justify-center bg-white">
+                        <span class="text-2xl text-indigo-500 font-bold">➔ 이식 ➔</span>
+                    </div>
+                    <div class="bg-indigo-50 md:w-2/3 p-6">
+                        <h3 class="text-lg font-bold text-indigo-900">🇻🇳 베트남 H 프로젝트 적용</h3>
+                        <div class="mt-4 space-y-2">
+                            <p class="text-sm font-medium text-indigo-800">🚩 PM: 소방규제 & 인프라</p>
+                            <p class="text-sm text-slate-700">강화된 <strong>소방 규정(QCVN 06:2022)</strong> 선제적 대응 설계.</p>
+                            <ul class="list-disc list-inside text-sm text-slate-600 mt-2">
+                                <li>베트남 인허가 리스크(Red Tape) 관리 (현지 파트너십)</li>
+                                <li>에너지 효율 설계 (전력비 절감)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: ROADMAP -->
+        <div id="view-roadmap" class="hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-900">실행 로드맵: Phase별 접근</h2>
+                <p class="mt-2 text-slate-600">
+                    리스크를 분산하고 현금 흐름을 조기에 확보하기 위해 3단계 전략을 추진합니다.
+                    식품으로 기초 체력을 다진 후(Cash Cow), 의약품으로 수익성을 극대화(Star)합니다.
+                </p>
+            </div>
+
+            <div class="relative pl-8 border-l-2 border-slate-200 space-y-12">
+                <!-- Phase 0 -->
+                <div class="relative">
+                    <div class="absolute -left-10 top-0 w-6 h-6 bg-slate-400 rounded-full border-4 border-white shadow"></div>
+                    <h3 class="text-xl font-bold text-slate-800">Phase 0: 타당성 및 기획 (현재)</h3>
+                    <p class="text-sm text-slate-500 mb-2">Month 0 ~ 3</p>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200">
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center">✅ 앵커 테넌트(Anchor Tenant) 가계약 (목표 50% 물량)</li>
+                            <li class="flex items-center">✅ 흥엔성 IPC 및 부지 법적 실사</li>
+                            <li class="flex items-center">✅ 투자자(JV/SPC) 구조 확정 및 초기 자본금 확보</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 1 -->
+                <div class="relative">
+                    <div class="absolute -left-10 top-0 w-6 h-6 bg-indigo-600 rounded-full border-4 border-white shadow"></div>
+                    <h3 class="text-xl font-bold text-indigo-700">Phase 1: 식품/일반 냉동 (Cash Cow)</h3>
+                    <div class="flex items-center mb-2">
+                        <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2 py-1 rounded mr-2">착공 ~ 운영 18개월</span>
+                        <span class="text-xs text-slate-500">투자: $6~8M 예상</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-indigo-100">
+                        <p class="text-sm text-slate-700 mb-3">
+                            <strong>전략:</strong> 냉동 식품(육류, 수산물) 및 신선 농산물 위주 운영. 빠른 회전율과 안정적 임대 수익 확보.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div class="bg-slate-50 p-2 rounded">🎯 고객: 박닌/하이즈엉 식품 제조사, 유통사</div>
+                            <div class="bg-slate-50 p-2 rounded">💰 목표: 월 현금흐름(BEP) 조기 달성</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="relative">
+                    <div class="absolute -left-10 top-0 w-6 h-6 bg-amber-500 rounded-full border-4 border-white shadow"></div>
+                    <h3 class="text-xl font-bold text-amber-700">Phase 2: 의약/바이오 고도화 (High Margin)</h3>
+                    <div class="flex items-center mb-2">
+                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-1 rounded mr-2">운영 18개월 이후</span>
+                        <span class="text-xs text-slate-500">투자: 추가 $4~6M</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-amber-100">
+                        <p class="text-sm text-slate-700 mb-3">
+                            <strong>전략:</strong> GSP(Good Storage Practice) 인증 획득. 초저온(-70°C) 및 정온(2~8°C) 설비 확충.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div class="bg-slate-50 p-2 rounded">🎯 고객: 백신, 바이오 시밀러, 글로벌 제약사</div>
+                            <div class="bg-slate-50 p-2 rounded">💰 목표: 영업이익률 20% 이상 달성</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: GO/NO-GO CHECKLIST -->
+        <div id="view-checklist" class="hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-900">Go/No-Go 의사결정 시뮬레이션</h2>
+                <p class="mt-2 text-slate-600">
+                    프로젝트 착수 전 반드시 확인해야 할 킬러 문항(Killer Questions)입니다. 
+                    업로드된 체크리스트 파일을 기반으로 재구성했습니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Checklist Panel -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-700">핵심 체크리스트</h3>
+                        <span id="score-display" class="font-bold text-lg text-slate-400">0/6 충족</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <!-- Item 1 -->
+                        <div class="flex items-start space-x-3 pb-4 border-b border-slate-100">
+                            <input type="checkbox" id="check1" class="mt-1 w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500" onchange="updateDecision()">
+                            <div>
+                                <label for="check1" class="font-bold text-slate-800 block">1. 앵커 테넌트 (Anchor Tenant) MOU 60% 이상</label>
+                                <p class="text-sm text-slate-500">개장 전 공실 리스크 해소 필수. 단순 의향이 아닌 구속력 있는 MOU 또는 LOI.</p>
+                            </div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="flex items-start space-x-3 pb-4 border-b border-slate-100">
+                            <input type="checkbox" id="check2" class="mt-1 w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500" onchange="updateDecision()">
+                            <div>
+                                <label for="check2" class="font-bold text-slate-800 block">2. 토지 법적 리스크 클리어</label>
+                                <p class="text-sm text-slate-500">토지 사용권(LURC) 명의, 잔여 기간, 물류업 허용 용도지역 확인 완료.</p>
+                            </div>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="flex items-start space-x-3 pb-4 border-b border-slate-100">
+                            <input type="checkbox" id="check3" class="mt-1 w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500" onchange="updateDecision()">
+                            <div>
+                                <label for="check3" class="font-bold text-slate-800 block">3. 투자 수익률 (IRR) 15% 이상 검증</label>
+                                <p class="text-sm text-slate-500">공사비 상승분 및 베트남 전기료 인상을 반영한 보수적 시뮬레이션 결과.</p>
+                            </div>
+                        </div>
+                        <!-- Item 4 -->
+                        <div class="flex items-start space-x-3 pb-4 border-b border-slate-100">
+                            <input type="checkbox" id="check4" class="mt-1 w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500" onchange="updateDecision()">
+                            <div>
+                                <label for="check4" class="font-bold text-slate-800 block">4. 강화된 소방 규제(QCVN 06:2022) 설계 반영</label>
+                                <p class="text-sm text-slate-500">베트남의 엄격해진 소방 인허가를 통과할 수 있는 설계 및 비용 반영.</p>
+                            </div>
+                        </div>
+                        <!-- Item 5 -->
+                        <div class="flex items-start space-x-3 pb-4 border-b border-slate-100">
+                            <input type="checkbox" id="check5" class="mt-1 w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500" onchange="updateDecision()">
+                            <div>
+                                <label for="check5" class="font-bold text-slate-800 block">5. JV/SPC 지분 구조 및 역할 분담 확정</label>
+                                <p class="text-sm text-slate-500">토지주, 투자자, 운영사(PM) 간의 Exit 조건 및 책임 소재 명문화.</p>
+                            </div>
+                        </div>
+                         <!-- Item 6 -->
+                         <div class="flex items-start space-x-3">
+                            <input type="checkbox" id="check6" class="mt-1 w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500" onchange="updateDecision()">
+                            <div>
+                                <label for="check6" class="font-bold text-slate-800 block">6. 운영 전문 인력(PM팀) 확보</label>
+                                <p class="text-sm text-slate-500">현지 베트남 관리자와 한국 파견 PM(냉동/운영 전문가) 세팅.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decision Card -->
+                <div class="bg-slate-800 text-white rounded-xl shadow-lg p-6 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-xl font-bold mb-4">판정 결과</h3>
+                    <div id="decision-circle" class="w-32 h-32 rounded-full border-4 border-slate-600 flex items-center justify-center mb-4 transition-colors duration-500">
+                        <span id="decision-text" class="text-2xl font-bold">대기</span>
+                    </div>
+                    <p id="decision-desc" class="text-sm text-slate-400">체크리스트를 확인하여<br>프로젝트 진행 여부를 판단하십시오.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
+            <p>© 2025 H Project Strategy Planning. Based on Busan New Port Ungdong Experience.</p>
+            <p class="mt-2">본 기획안은 업로드된 보고서 및 시장 데이터를 기반으로 시뮬레이션용으로 제작되었습니다.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all views
+            ['dashboard', 'market', 'dna', 'roadmap', 'checklist'].forEach(id => {
+                document.getElementById('view-' + id).classList.add('hidden');
+                document.getElementById('nav-' + id).classList.replace('tab-active', 'tab-inactive');
+                // Mobile nav style reset not implemented for brevity, focusing on desktop structure logic
+            });
+
+            // Show selected view
+            document.getElementById('view-' + tabId).classList.remove('hidden');
+            document.getElementById('nav-' + tabId).classList.replace('tab-inactive', 'tab-active');
+            
+            // Trigger animation
+            document.getElementById('view-' + tabId).classList.add('animate-fade-in');
+
+            // Re-render charts if hidden (Chart.js sometimes needs resize trigger)
+            if(tabId === 'dashboard' || tabId === 'market') {
+                window.dispatchEvent(new Event('resize'));
+            }
+        }
+
+        // --- Chart.js Implementations ---
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chart Defaults
+            Chart.defaults.font.family = "'Noto Sans KR', sans-serif";
+            Chart.defaults.color = '#64748b';
+
+            // 1. Dashboard Strategy Chart (Line/Bar Combo)
+            const ctxGrowth = document.getElementById('growthStrategyChart').getContext('2d');
+            new Chart(ctxGrowth, {
+                type: 'line',
+                data: {
+                    labels: ['Phase 0 (기획)', 'Phase 1 (오픈)', 'Phase 1.5 (안정화)', 'Phase 2 (확장)', 'Phase 3 (완성)'],
+                    datasets: [{
+                        label: '매출 규모 (예상)',
+                        data: [0, 30, 60, 85, 120],
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }, {
+                        label: '운영 마진율 (%)',
+                        data: [0, 5, 12, 18, 22],
+                        borderColor: '#d97706', // Amber
+                        borderDash: [5, 5],
+                        tension: 0.1,
+                        yAxisID: 'y1'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        y: { type: 'linear', display: true, position: 'left', title: {display: true, text: '매출 지수'} },
+                        y1: { type: 'linear', display: true, position: 'right', grid: {drawOnChartArea: false}, title: {display: true, text: '마진율(%)'} }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.raw + (context.datasetIndex === 1 ? '%' : '');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. Market Capacity Chart (Doughnut)
+            const ctxCapacity = document.getElementById('capacityChart').getContext('2d');
+            new Chart(ctxCapacity, {
+                type: 'doughnut',
+                data: {
+                    labels: ['남부 (호찌민 등)', '북부 (하노이/흥엔)', '중부'],
+                    datasets: [{
+                        data: [70, 20, 10], // Data from report: ~70-80% South
+                        backgroundColor: ['#e2e8f0', '#4f46e5', '#94a3b8'], // Highlight North
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: '베트남 권역별 콜드체인 공급 비중' }
+                    }
+                }
+            });
+
+            // 3. Market Growth Chart (Bar)
+            const ctxMarket = document.getElementById('marketGrowthChart').getContext('2d');
+            new Chart(ctxMarket, {
+                type: 'bar',
+                data: {
+                    labels: ['2023', '2024', '2025 (E)', '2026 (E)', '2027 (E)', '2029 (E)'],
+                    datasets: [{
+                        label: '시장 규모 (백만 USD)',
+                        data: [163, 190, 220, 255, 295, 363], // Based on report data (approx CAGR 14.1%)
+                        backgroundColor: '#10b981', // Emerald
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        });
+
+        // --- Checklist Logic ---
+        function updateDecision() {
+            const checks = [
+                document.getElementById('check1').checked,
+                document.getElementById('check2').checked,
+                document.getElementById('check3').checked,
+                document.getElementById('check4').checked,
+                document.getElementById('check5').checked,
+                document.getElementById('check6').checked
+            ];
+
+            const count = checks.filter(Boolean).length;
+            const scoreDisplay = document.getElementById('score-display');
+            const circle = document.getElementById('decision-circle');
+            const text = document.getElementById('decision-text');
+            const desc = document.getElementById('decision-desc');
+
+            scoreDisplay.innerText = `${count}/6 충족`;
+
+            // Logic: All 6 required for "GO", 4-5 for "Conditional", <4 "NO-GO"
+            if (count === 6) {
+                circle.className = "w-32 h-32 rounded-full border-4 border-emerald-500 bg-emerald-600 flex items-center justify-center mb-4 shadow-lg animate-pulse";
+                text.innerText = "GO";
+                desc.innerText = "모든 조건이 충족되었습니다.\n즉시 실행 단계로 진입하십시오.";
+            } else if (count >= 4) {
+                circle.className = "w-32 h-32 rounded-full border-4 border-amber-500 bg-amber-600 flex items-center justify-center mb-4";
+                text.innerText = "보류";
+                desc.innerText = "주요 조건은 충족되었으나,\n리스크 해소가 필요합니다. (조건부 추진)";
+            } else {
+                circle.className = "w-32 h-32 rounded-full border-4 border-red-500 bg-red-600 flex items-center justify-center mb-4";
+                text.innerText = "STOP";
+                desc.innerText = "핵심 선결 조건이 부족합니다.\n투자를 재검토하십시오.";
+            }
+        }
+    </script>
+</body>
+</html>
